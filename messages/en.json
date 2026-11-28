@@ -1655,5 +1655,9 @@
     "errAddCoachFailed": "Couldn't add the coach. Try again.",
     "errCreateClassFailed": "Couldn't create the class. Try again.",
     "errToggleFailed": "Couldn't update the class. Try again."
+  },
+  "ClubTrialBanner": {
+    "title": "Free trial active until {date}",
+    "body": "Use everything at no cost: courts, bookings, academy and finances. When it ends you can continue with the Club Membership."
   }
 }

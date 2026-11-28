@@ -1655,5 +1655,9 @@
     "errAddCoachFailed": "No se pudo agregar al profesor. Intenta de nuevo.",
     "errCreateClassFailed": "No se pudo crear la clase. Intenta de nuevo.",
     "errToggleFailed": "No se pudo actualizar la clase. Intenta de nuevo."
+  },
+  "ClubTrialBanner": {
+    "title": "Prueba gratis activa hasta el {date}",
+    "body": "Usa todo sin pagar: canchas, reservas, academia y finanzas. Cuando termine, podrás seguir con la Membresía de Club."
   }
 }

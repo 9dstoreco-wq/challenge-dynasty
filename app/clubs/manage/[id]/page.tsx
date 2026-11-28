@@ -74,6 +74,22 @@ export default async function ClubManagePage({ params }: { params: Promise<{ id:
     )
   }
 
+  // Prueba gratis de lanzamiento (migracion 20261128070000): si la membresia vigente es la
+  // prueba ('trialing'), se le muestra al club hasta cuando va y que pasa despues.
+  const { data: trialRow } = await supabase
+    .from('billing_subscriptions')
+    .select('status,current_period_end')
+    .eq('organization_id', organization.id)
+    .eq('status', 'trialing')
+    .gte('current_period_end', new Date().toISOString())
+    .order('current_period_end', { ascending: false })
+    .limit(1)
+    .maybeSingle()
+  const trialEndLabel = trialRow
+    ? new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Bogota' }).format(new Date(trialRow.current_period_end))
+    : null
+  const tTrial = await getTranslations('ClubTrialBanner')
+
   const { data: sports } = await supabase.from('sports').select('id,name').eq('is_active', true).order('name')
 
   const { data: resources } = await supabase
@@ -167,6 +183,12 @@ export default async function ClubManagePage({ params }: { params: Promise<{ id:
         subtitle={[organization.city, organization.country_code].filter(Boolean).join(' · ') || undefined}
       />
       <div className="space-y-7">
+        {trialEndLabel && (
+          <div role="status" className="rounded-2xl border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-5 py-4">
+            <p className="text-sm font-semibold text-[#D4AF37]">{tTrial('title', { date: trialEndLabel })}</p>
+            <p className="text-sm text-white/60 mt-1">{tTrial('body')}</p>
+          </div>
+        )}
         <ClubIncomePanel organizationId={organization.id} />
         <ClubDashboard organizationId={organization.id} sports={sports ?? []} resources={resourceRows} />
         <ClubAcademyPanel organizationId={organization.id} coaches={coaches} classes={classes} />
