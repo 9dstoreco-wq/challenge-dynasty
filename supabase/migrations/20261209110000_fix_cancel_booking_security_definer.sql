@@ -38,6 +38,11 @@ begin
 
   select cancellation_deadline_minutes into v_deadline
   from public.booking_policies where bookable_id = v_booking.bookable_id;
+  -- Revision de codigo (2026-12-09): sin politica del club (v_deadline null) se podia cancelar una
+  -- reserva que ya empezo o termino. Nunca despues del inicio.
+  if now() >= v_booking.starts_at then
+    raise exception 'Cancellation deadline has passed';
+  end if;
   if v_deadline is not null and now() > v_booking.starts_at - make_interval(mins => v_deadline) then
     raise exception 'Cancellation deadline has passed';
   end if;

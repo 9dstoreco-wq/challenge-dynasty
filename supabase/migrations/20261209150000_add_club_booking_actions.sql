@@ -50,7 +50,8 @@ begin
   if v_booking.amount <= 0 then raise exception 'PAYMENT_NOT_REQUIRED'; end if;
 
   -- Va a payment_records como cualquier pago: asi aparece en get_club_bookings / Ingresos del
-  -- club y el trigger post_paid_booking_to_finance lo contabiliza igual que un pago Wompi.
+  -- club igual que un pago Wompi. (El libro contable finance_* NO lo recibe: el trigger
+  -- post_paid_booking_to_finance de produccion no postea ningun pago hoy; pendiente aparte.)
   insert into public.payment_records(booking_id, provider, provider_payment_id, provider_event_id, amount, currency_code,
                                      status, payer_profile_id, paid_at, metadata)
   values (v_booking.id, 'cash', 'cash-' || v_booking.id, 'cash-' || v_booking.id, v_booking.amount, v_booking.currency_code,
