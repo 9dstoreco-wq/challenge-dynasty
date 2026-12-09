@@ -1683,7 +1683,11 @@
     "confirmCancelPaid": "Cancel (refund outside the app)",
     "keep": "No",
     "errCash": "We could not record the payment. Try again.",
-    "errCancel": "We could not cancel the booking. Try again."
+    "errCancel": "We could not cancel the booking. Try again.",
+    "refundsTitle": "Money to refund",
+    "refundsHint": "Cancelled bookings that were already paid, or charged twice. Refund the player (via Wompi or cash).",
+    "refundCancelled": "cancelled after payment",
+    "refundOverpaid": "overcharged"
   },
   "ClubSchedule": {
     "tag": "HOURS",

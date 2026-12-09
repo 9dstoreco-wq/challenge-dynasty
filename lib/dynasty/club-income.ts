@@ -33,7 +33,10 @@ export type ClubIncomeSummary = {
 const OPEN_STATUSES = new Set(['pending', 'confirmed', 'completed'])
 
 export function summarizeClubIncome(rows: ClubBookingRow[], now: Date = new Date()): ClubIncomeSummary {
-  const monthStart = new Date(now.getFullYear(), now.getMonth(), 1)
+  // Inicio del mes en hora de Colombia (UTC-5, sin horario de verano). Con la hora del servidor
+  // (UTC en Vercel) los pagos de 7pm a medianoche del ultimo dia del mes caian en el mes siguiente.
+  const bogotaNow = new Date(now.getTime() - 5 * 60 * 60 * 1000)
+  const monthStart = new Date(Date.UTC(bogotaNow.getUTCFullYear(), bogotaNow.getUTCMonth(), 1, 5))
   let collected = 0
   let thisMonth = 0
   let pending = 0
@@ -62,4 +65,30 @@ export function upcomingClubBookings(rows: ClubBookingRow[], now: Date = new Dat
   return rows
     .filter((r) => (r.status === 'pending' || r.status === 'confirmed') && new Date(r.ends_at ?? r.starts_at).getTime() >= cutoff)
     .sort((a, b) => new Date(a.starts_at).getTime() - new Date(b.starts_at).getTime())
+}
+
+export type PendingRefund = {
+  booking_id: string
+  player_name: string
+  bookable_title: string
+  starts_at: string
+  refund: number
+  currency_code: string
+  reason: 'cancelled' | 'overpaid'
+}
+
+// Dinero que el club debe devolver: reservas canceladas o vencidas que tienen cobro (el club o el
+// jugador cancelo una reserva pagada, o llego un pago tarde) y reservas cobradas por encima de su
+// precio (p.ej. efectivo + un pago de Wompi que ya estaba en curso). Cuando el club reembolsa por
+// Wompi, refunded_amount baja amount_paid y la fila sale sola de esta lista.
+export function pendingRefunds(rows: ClubBookingRow[]): PendingRefund[] {
+  const out: PendingRefund[] = []
+  for (const r of rows) {
+    const paid = Number(r.amount_paid) || 0
+    const amount = Number(r.amount) || 0
+    const base = { booking_id: r.booking_id, player_name: r.player_name, bookable_title: r.bookable_title, starts_at: r.starts_at, currency_code: r.currency_code }
+    if ((r.status === 'cancelled' || r.status === 'expired') && paid > 0) out.push({ ...base, refund: paid, reason: 'cancelled' })
+    else if (paid > amount && amount > 0) out.push({ ...base, refund: paid - amount, reason: 'overpaid' })
+  }
+  return out
 }

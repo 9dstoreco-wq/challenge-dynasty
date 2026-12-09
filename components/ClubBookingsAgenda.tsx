@@ -4,13 +4,13 @@ import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { createClient } from '@/lib/supabase/client'
 import { toSafeMessage } from '@/lib/safe-error'
-import type { ClubBookingRow } from '@/lib/dynasty/club-income'
+import type { ClubBookingRow, PendingRefund } from '@/lib/dynasty/club-income'
 
 // Agenda del club: reservas que recibieron sus canchas y clases (RPC get_club_bookings).
 // Antes el club no veia quien reservaba ni podia hacer nada (auditoria 2026-12-09). Desde aqui
 // registra un pago en efectivo (club_record_cash_payment) o cancela (club_cancel_booking).
 // La confirmacion es en dos pasos dentro de la fila, sin window.confirm.
-export default function ClubBookingsAgenda({ rows }: { rows: ClubBookingRow[] }) {
+export default function ClubBookingsAgenda({ rows, refunds = [] }: { rows: ClubBookingRow[]; refunds?: PendingRefund[] }) {
   const t = useTranslations('ClubAgenda')
   const router = useRouter()
   const [busy, setBusy] = useState<string | null>(null)
@@ -46,6 +46,20 @@ export default function ClubBookingsAgenda({ rows }: { rows: ClubBookingRow[] })
       <div className="text-xs tracking-[.3em] text-[#6FA3D8] font-black">{t('tag')}</div>
       <h2 className="text-2xl font-black mt-1">{t('title')}</h2>
       <p className="text-white/45 text-sm mt-1">{t('subtitle')}</p>
+      {refunds.length > 0 && (
+        <div className="mt-4 rounded-2xl border border-amber-400/30 bg-amber-400/10 p-4">
+          <div className="font-black text-sm">{t('refundsTitle')}</div>
+          <p className="text-xs text-white/60 mt-1">{t('refundsHint')}</p>
+          <ul className="mt-2 space-y-1 text-sm">
+            {refunds.map((r) => (
+              <li key={r.booking_id} className="flex flex-wrap justify-between gap-2">
+                <span>{r.player_name} · {r.bookable_title} · {fmtDate(r.starts_at)} · {r.reason === 'overpaid' ? t('refundOverpaid') : t('refundCancelled')}</span>
+                <strong>{r.refund.toLocaleString('es-CO')} {r.currency_code}</strong>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {error && <div role="alert" className="mt-4 rounded-xl border border-red-400/20 bg-red-400/10 p-3 text-sm">{error}</div>}
       {upcoming.length === 0 ? (
         <div className="mt-4 rounded-2xl border border-dashed border-white/10 p-6 text-white/45 text-sm">{t('empty')}</div>

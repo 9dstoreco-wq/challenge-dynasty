@@ -3,7 +3,7 @@
 // Se corren con: npm test
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { summarizeClubIncome, upcomingClubBookings } from '../lib/dynasty/club-income.ts'
+import { summarizeClubIncome, upcomingClubBookings, pendingRefunds } from '../lib/dynasty/club-income.ts'
 
 const now = new Date('2027-01-20T15:00:00Z')
 const row = (over) => ({
@@ -50,4 +50,27 @@ test('agenda: solo reservas vigentes y proximas, ordenadas por hora', () => {
     row({ booking_id: 'vencida', starts_at: '2027-01-21T18:00:00Z', ends_at: '2027-01-21T19:30:00Z', status: 'expired' }),
   ]
   assert.deepEqual(upcomingClubBookings(rows, now).map((r) => r.booking_id), ['pronto', 'tarde'])
+})
+
+test('reembolsos pendientes: cancelada/vencida con dinero cobrado, y cobro doble (efectivo + Wompi)', () => {
+  const rows = [
+    row({ booking_id: 'cancelada-pagada', status: 'cancelled', amount_paid: 100000 }),
+    row({ booking_id: 'cancelada-sin-pago', status: 'cancelled', amount_paid: 0, payment_status: 'pending' }),
+    row({ booking_id: 'doble', status: 'confirmed', amount: 100000, amount_paid: 200000 }),
+    row({ booking_id: 'normal', status: 'confirmed', amount: 100000, amount_paid: 100000 }),
+    row({ booking_id: 'vencida-pago-tarde', status: 'expired', amount_paid: 100000 }),
+  ]
+  const refunds = pendingRefunds(rows)
+  assert.deepEqual(refunds.map((r) => [r.booking_id, r.refund, r.reason]), [
+    ['cancelada-pagada', 100000, 'cancelled'],
+    ['doble', 100000, 'overpaid'],
+    ['vencida-pago-tarde', 100000, 'cancelled'],
+  ])
+})
+
+test('"este mes" se cuenta en hora de Colombia, no en la del servidor', () => {
+  // 31 de enero 21:00 en Bogota = 1 de febrero 02:00 UTC: pertenece a ENERO.
+  const nowFeb = new Date('2027-02-10T15:00:00Z')
+  const s = summarizeClubIncome([row({ paid_at: '2027-02-01T02:00:00Z' }), row({ paid_at: '2027-02-01T06:00:00Z' })], nowFeb)
+  assert.equal(s.thisMonth, 100000)
 })

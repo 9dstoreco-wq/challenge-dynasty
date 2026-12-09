@@ -1683,7 +1683,11 @@
     "confirmCancelPaid": "Cancelar (devuelve el dinero por fuera)",
     "keep": "No",
     "errCash": "No pudimos registrar el pago. Intenta de nuevo.",
-    "errCancel": "No pudimos cancelar la reserva. Intenta de nuevo."
+    "errCancel": "No pudimos cancelar la reserva. Intenta de nuevo.",
+    "refundsTitle": "Dinero por devolver",
+    "refundsHint": "Reservas canceladas que ya estaban pagadas, o cobradas dos veces. Devuelve el dinero al jugador (desde Wompi o en efectivo).",
+    "refundCancelled": "cancelada con pago",
+    "refundOverpaid": "cobrada de más"
   },
   "ClubSchedule": {
     "tag": "HORARIOS",
