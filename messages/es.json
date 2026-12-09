@@ -298,9 +298,9 @@
     "paymentLabel": "Pago",
     "cancel": "Cancelar",
     "loginRequired": "Debes iniciar sesión para reservar.",
-    "bookingCreated": "Reserva creada: {id}…",
+    "bookingCreated": "Reserva creada. Págala abajo en \"Mis reservas\" para confirmarla.",
     "bookingFailed": "No se pudo crear la reserva.",
-    "bookingCancelled": "Reserva cancelada. Recarga para actualizar el calendario.",
+    "bookingCancelled": "Reserva cancelada.",
     "cancelFailed": "No se pudo cancelar.",
     "status": {
       "pending": "Pendiente",
@@ -320,7 +320,9 @@
       "failed": "Fallido"
     },
     "paymentReturnPaid": "¡Pago recibido! Tu reserva está confirmada.",
-    "paymentReturnPending": "Estamos confirmando tu pago con Wompi. Puede tardar unos segundos: recarga la página si no ves el cambio."
+    "paymentReturnPending": "Estamos confirmando tu pago con Wompi. Puede tardar unos segundos: recarga la página si no ves el cambio.",
+    "cancelYes": "Sí, cancelar",
+    "cancelNo": "No"
   },
   "History": {
     "title": "Historial competitivo",

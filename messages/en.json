@@ -298,9 +298,9 @@
     "paymentLabel": "Payment",
     "cancel": "Cancel",
     "loginRequired": "You must sign in to book.",
-    "bookingCreated": "Booking created: {id}…",
+    "bookingCreated": "Booking created. Pay it below in \"My bookings\" to confirm it.",
     "bookingFailed": "Could not create the booking.",
-    "bookingCancelled": "Booking cancelled. Reload to refresh the calendar.",
+    "bookingCancelled": "Booking cancelled.",
     "cancelFailed": "Could not cancel.",
     "status": {
       "pending": "Pending",
@@ -320,7 +320,9 @@
       "failed": "Failed"
     },
     "paymentReturnPaid": "Payment received! Your booking is confirmed.",
-    "paymentReturnPending": "We are confirming your payment with Wompi. It can take a few seconds: reload if you do not see the change."
+    "paymentReturnPending": "We are confirming your payment with Wompi. It can take a few seconds: reload if you do not see the change.",
+    "cancelYes": "Yes, cancel",
+    "cancelNo": "No"
   },
   "History": {
     "title": "Competitive history",
