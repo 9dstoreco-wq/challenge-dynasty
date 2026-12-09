@@ -318,7 +318,9 @@
       "refunded": "Refunded",
       "partially_refunded": "Partially refunded",
       "failed": "Failed"
-    }
+    },
+    "paymentReturnPaid": "Payment received! Your booking is confirmed.",
+    "paymentReturnPending": "We are confirming your payment with Wompi. It can take a few seconds: reload if you do not see the change."
   },
   "History": {
     "title": "Competitive history",

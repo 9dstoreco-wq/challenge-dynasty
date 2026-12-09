@@ -83,7 +83,9 @@ async function resolveBooking(supabase: SupabaseServerClient, userId: string, ro
   if (booking.payment_status === "not_required" || Number(booking.amount) <= 0) {
     throw new CheckoutError("PAYMENT_NOT_REQUIRED", 409);
   }
-  return { amount: Number(booking.amount), currencyCode: booking.currency_code ?? "COP", redirectPath: `/bookings/${rowId}` };
+  // Antes /bookings/<id>, ruta que no existe: el jugador pagaba y caia en un 404 (auditoria
+  // 2026-12-09, tests/checkout-redirects.test.mjs). /bookings lee ?booking= y muestra el estado.
+  return { amount: Number(booking.amount), currencyCode: booking.currency_code ?? "COP", redirectPath: `/bookings?booking=${rowId}` };
 }
 
 async function resolveTournament(supabase: SupabaseServerClient, userId: string, rowId: string): Promise<ResolvedCheckoutRow> {
