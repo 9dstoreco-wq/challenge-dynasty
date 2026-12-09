@@ -1343,7 +1343,7 @@
     "sportLabel": "DEPORTE",
     "selectSport": "Selecciona un deporte",
     "capacityLabel": "CAPACIDAD",
-    "priceLabel": "PRECIO POR RESERVA",
+    "priceLabel": "PRECIO POR TURNO",
     "currencyLabel": "MONEDA",
     "modeLabel": "MODO DE RESERVA",
     "modeInstant": "Instantanea",
@@ -1359,7 +1359,10 @@
     "errPriceInvalid": "El precio debe ser mayor o igual a 0.",
     "notOwnerTitle": "No tienes acceso a este club",
     "notOwnerBody": "Solo el dueno de la organizacion puede administrar este panel.",
-    "backToClubs": "← Volver a clubes"
+    "backToClubs": "← Volver a clubes",
+    "durationLabel": "DURACIÓN DEL TURNO",
+    "durationMinutes": "{minutes} min",
+    "durationHint": "Cada reserva ocupa la cancha completa durante este tiempo."
   },
   "TournamentOrganizer": {
     "tcTitle": "Motor de programacion",

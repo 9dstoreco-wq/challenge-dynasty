@@ -1343,7 +1343,7 @@
     "sportLabel": "SPORT",
     "selectSport": "Select a sport",
     "capacityLabel": "CAPACITY",
-    "priceLabel": "PRICE PER BOOKING",
+    "priceLabel": "PRICE PER SLOT",
     "currencyLabel": "CURRENCY",
     "modeLabel": "BOOKING MODE",
     "modeInstant": "Instant",
@@ -1359,7 +1359,10 @@
     "errPriceInvalid": "Price must be 0 or greater.",
     "notOwnerTitle": "You don't have access to this club",
     "notOwnerBody": "Only the organization owner can manage this panel.",
-    "backToClubs": "← Back to clubs"
+    "backToClubs": "← Back to clubs",
+    "durationLabel": "SLOT LENGTH",
+    "durationMinutes": "{minutes} min",
+    "durationHint": "Each booking takes the whole court for this long."
   },
   "TournamentOrganizer": {
     "tcTitle": "Scheduling engine",
