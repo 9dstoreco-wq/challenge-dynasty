@@ -77,6 +77,7 @@ $function$;
 
 revoke all on function public.grant_club_launch_trial() from public, anon, authenticated;
 
+drop trigger if exists organizations_club_launch_trial on public.organizations; -- repetible (2026-12-09)
 create trigger organizations_club_launch_trial
   after insert on public.organizations
   for each row execute function public.grant_club_launch_trial();
