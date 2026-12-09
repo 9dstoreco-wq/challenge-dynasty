@@ -5,6 +5,7 @@ import BusinessHeader from '@/components/business/BusinessHeader'
 import ClubDashboard from '@/components/ClubDashboard'
 import ClubIncomePanel from '@/components/ClubIncomePanel'
 import ClubBookingsAgenda from '@/components/ClubBookingsAgenda'
+import ClubScheduleEditor, { type ScheduleBlackout, type ScheduleCourt, type ScheduleRule } from '@/components/ClubScheduleEditor'
 import { upcomingClubBookings, type ClubBookingRow } from '@/lib/dynasty/club-income'
 import ClubAcademyPanel, { type CoachRow, type ClassRow } from '@/components/ClubAcademyPanel'
 import MembershipPaywall, { type PaywallPlanOption } from '@/components/MembershipPaywall'
@@ -181,6 +182,16 @@ export default async function ClubManagePage({ params }: { params: Promise<{ id:
   const { data: agendaData } = await supabase.rpc('get_club_bookings', { p_organization_id: organization.id })
   const agendaRows = upcomingClubBookings((agendaData ?? []) as ClubBookingRow[])
 
+  // Horario de atencion y bloqueos (booking_availability_rules / booking_blackouts, RLS de dueno).
+  const scheduleCourts: ScheduleCourt[] = resourceRows.filter((r) => r.bookable_id).map((r) => ({ bookableId: r.bookable_id as string, name: r.name }))
+  const scheduleIds = scheduleCourts.map((c) => c.bookableId)
+  const [{ data: ruleRows }, { data: blackoutRows }] = scheduleIds.length
+    ? await Promise.all([
+        supabase.from('booking_availability_rules').select('id,bookable_id,day_of_week,start_time,end_time,is_available').in('bookable_id', scheduleIds),
+        supabase.from('booking_blackouts').select('id,bookable_id,starts_at,ends_at,reason').in('bookable_id', scheduleIds).gte('ends_at', new Date().toISOString()).order('starts_at').limit(50),
+      ])
+    : [{ data: [] }, { data: [] }]
+
   return (
     <BusinessShell>
       <BusinessHeader
@@ -197,6 +208,7 @@ export default async function ClubManagePage({ params }: { params: Promise<{ id:
         )}
         <ClubBookingsAgenda rows={agendaRows} />
         <ClubIncomePanel organizationId={organization.id} />
+        <ClubScheduleEditor courts={scheduleCourts} rules={(ruleRows ?? []) as ScheduleRule[]} blackouts={(blackoutRows ?? []) as ScheduleBlackout[]} />
         <ClubDashboard organizationId={organization.id} sports={sports ?? []} resources={resourceRows} />
         <ClubAcademyPanel organizationId={organization.id} coaches={coaches} classes={classes} />
       </div>
