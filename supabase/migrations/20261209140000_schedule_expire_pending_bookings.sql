@@ -11,6 +11,37 @@
 
 create extension if not exists pg_cron;
 
+-- Revision de codigo (2026-12-09): un pago RECHAZADO por Wompi deja payment_status='failed' y la
+-- version anterior solo vencia payment_status='pending' -> la reserva nunca vencia y la cancha
+-- quedaba bloqueada para siempre. Misma logica, ahora incluye 'failed'.
+create or replace function public.expire_pending_booking_offers()
+returns integer
+language plpgsql
+set search_path to 'public', 'pg_temp'
+as $function$
+declare v_count integer := 0;
+begin
+  with expired as (
+    update public.bookings
+    set status = 'expired',
+        updated_at = now(),
+        metadata = coalesce(metadata, '{}'::jsonb) || jsonb_build_object('expired_reason', 'payment_timeout', 'expired_at', now())
+    where status = 'pending'
+      and payment_status in ('pending', 'failed')
+      and created_at + make_interval(mins => coalesce((select bp.payment_hold_minutes from public.booking_policies bp where bp.bookable_id = bookings.bookable_id), 15)) <= now()
+    returning id, metadata
+  ), wl as (
+    update public.booking_waitlist w
+    set status = 'expired'
+    from expired e
+    where w.id = (e.metadata->>'waitlist_entry_id')::uuid and w.status = 'offered'
+    returning w.id
+  )
+  select count(*) into v_count from expired;
+  return v_count;
+end;
+$function$;
+
 do $$
 begin
   if exists (select 1 from cron.job where jobname = 'expire_pending_bookings') then
