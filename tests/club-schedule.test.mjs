@@ -3,7 +3,7 @@
 // app (auditoria 2026-12-09). Se corren con: npm test
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { DEFAULT_WEEK, weekFromRules, validateWeek, rulesForBookables, blackoutRange } from '../lib/dynasty/club-schedule.ts'
+import { DEFAULT_WEEK, weekFromRules, validateWeek, rulesForBookables, blackoutRange, scheduleIsUniform } from '../lib/dynasty/club-schedule.ts'
 
 test('sin reglas guardadas se propone lunes a domingo 6:00-22:00', () => {
   const week = weekFromRules([])
@@ -43,4 +43,13 @@ test('bloqueo: fecha y horas locales de Colombia a timestamps; rango invalido ->
   })
   assert.equal(blackoutRange('2027-01-15', '20:00', '18:00'), null)
   assert.equal(blackoutRange('', '18:00', '20:00'), null)
+})
+
+test('aviso si las canchas tienen horarios distintos o partidos (el editor los reemplazaria)', () => {
+  const r = (bookable_id, day_of_week, start_time, end_time) => ({ bookable_id, day_of_week, start_time, end_time, is_available: true })
+  assert.equal(scheduleIsUniform([], ['a', 'b']), true)
+  assert.equal(scheduleIsUniform([r('a', 1, '06:00:00', '22:00:00'), r('b', 1, '06:00:00', '22:00:00')], ['a', 'b']), true)
+  assert.equal(scheduleIsUniform([r('a', 1, '06:00:00', '22:00:00'), r('b', 1, '08:00:00', '22:00:00')], ['a', 'b']), false)
+  assert.equal(scheduleIsUniform([r('a', 1, '06:00:00', '22:00:00')], ['a', 'b']), false)
+  assert.equal(scheduleIsUniform([r('a', 1, '06:00:00', '12:00:00'), r('a', 1, '16:00:00', '22:00:00')], ['a']), false)
 })

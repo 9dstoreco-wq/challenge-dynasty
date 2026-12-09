@@ -1723,6 +1723,7 @@
     "errNoOpenDay": "Mark at least one open day.",
     "errHours": "Closing time must be after opening time.",
     "errBlackoutRange": "Check the date and that the end time is after the start time.",
-    "errSave": "We could not save. Try again."
+    "errSave": "We could not save. Try again.",
+    "nonUniformWarning": "Your courts currently have different hours or a day with two time ranges. Saving will apply this single schedule to all of them."
   }
 }

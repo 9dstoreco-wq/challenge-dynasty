@@ -65,3 +65,20 @@ export function blackoutRange(date: string, from: string, to: string): { starts_
   if (Number.isNaN(starts.getTime()) || Number.isNaN(ends.getTime())) return null
   return { starts_at: starts.toISOString(), ends_at: ends.toISOString() }
 }
+
+// El editor maneja UN horario semanal, un tramo por dia, para todas las canchas. Si lo guardado
+// no encaja (canchas con horarios distintos, o un dia partido 6-12 y 16-22), guardar lo
+// reemplazaria: el editor lo avisa antes (revision de codigo 2026-12-09).
+export function scheduleIsUniform(rules: (AvailabilityRuleRow & { bookable_id: string })[], courtIds: string[]): boolean {
+  const available = rules.filter((r) => r.is_available)
+  if (available.length === 0) return true
+  const signature = (id: string) => {
+    const mine = available.filter((r) => r.bookable_id === id)
+    const perDay = new Map<number, number>()
+    for (const r of mine) perDay.set(r.day_of_week, (perDay.get(r.day_of_week) ?? 0) + 1)
+    if ([...perDay.values()].some((n) => n > 1)) return null
+    return mine.map((r) => `${r.day_of_week}|${hhmm(r.start_time, '')}|${hhmm(r.end_time, '')}`).sort().join(',')
+  }
+  const sigs = courtIds.map(signature)
+  return sigs.every((s) => s !== null && s === sigs[0])
+}

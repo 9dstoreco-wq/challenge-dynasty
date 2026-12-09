@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { createClient } from '@/lib/supabase/client'
 import { toSafeMessage } from '@/lib/safe-error'
-import { blackoutRange, rulesForBookables, validateWeek, weekFromRules, type AvailabilityRuleRow, type DayHours } from '@/lib/dynasty/club-schedule'
+import { blackoutRange, rulesForBookables, scheduleIsUniform, validateWeek, weekFromRules, type AvailabilityRuleRow, type DayHours } from '@/lib/dynasty/club-schedule'
 
 export type ScheduleCourt = { bookableId: string; name: string }
 export type ScheduleRule = AvailabilityRuleRow & { id: string; bookable_id: string }
@@ -27,6 +27,7 @@ export default function ClubScheduleEditor({ courts, rules, blackouts }: { court
   const [bkTo, setBkTo] = useState('12:00')
   const [bkReason, setBkReason] = useState('')
 
+  const uniform = scheduleIsUniform(rules, courts.map((c) => c.bookableId))
   const courtName = new Map(courts.map((c) => [c.bookableId, c.name]))
   const setDay = (day: number, patch: Partial<DayHours>) => setWeek((w) => w.map((d) => (d.day === day ? { ...d, ...patch } : d)))
 
@@ -36,15 +37,17 @@ export default function ClubScheduleEditor({ courts, rules, blackouts }: { court
     if (invalid) { setError(t(invalid)); return }
     setBusy(true)
     const supabase = createClient()
-    // Primero se insertan las reglas nuevas y luego se borran las viejas: si algo falla a mitad
-    // de camino la cancha nunca queda sin horario por un error de red.
-    const { error: insErr } = await supabase.from('booking_availability_rules').insert(rulesForBookables(week, courts.map((c) => c.bookableId)))
+    // Primero se insertan las reglas nuevas y luego se borra TODO lo demas de esas canchas (no una
+    // lista vieja tomada al cargar la pagina): si algo falla a mitad, la cancha nunca queda sin
+    // horario, y reintentar no duplica reglas (revision de codigo 2026-12-09).
+    const courtIds = courts.map((c) => c.bookableId)
+    const { data: inserted, error: insErr } = await supabase.from('booking_availability_rules').insert(rulesForBookables(week, courtIds)).select('id')
     if (insErr) { setBusy(false); setError(toSafeMessage(insErr, 'clubSchedule.saveHours', t('errSave'))); return }
-    const oldIds = rules.map((r) => r.id)
-    if (oldIds.length) {
-      const { error: delErr } = await supabase.from('booking_availability_rules').delete().in('id', oldIds)
-      if (delErr) { setBusy(false); setError(toSafeMessage(delErr, 'clubSchedule.cleanHours', t('errSave'))); return }
-    }
+    const newIds = (inserted ?? []).map((r) => r.id as string)
+    let cleanup = supabase.from('booking_availability_rules').delete().in('bookable_id', courtIds)
+    if (newIds.length) cleanup = cleanup.not('id', 'in', `(${newIds.join(',')})`)
+    const { error: delErr } = await cleanup
+    if (delErr) { setBusy(false); setError(toSafeMessage(delErr, 'clubSchedule.cleanHours', t('errSave'))); return }
     setBusy(false); setSaved(t('savedHours'))
     router.refresh()
   }
@@ -104,6 +107,7 @@ export default function ClubScheduleEditor({ courts, rules, blackouts }: { court
             ))}
           </div>
           <p className="text-xs text-white/40 mt-2">{t('hoursHint')}</p>
+          {!uniform && <p role="note" className="text-xs text-amber-200 mt-2">{t('nonUniformWarning')}</p>}
           <button type="button" disabled={busy} onClick={saveHours} className="mt-3 rounded-xl bg-[#D4AF37] text-black font-black px-5 py-2 text-sm disabled:opacity-50">{t('saveHours')}</button>
 
           <h3 className="text-xs tracking-widest text-white/40 font-black uppercase mt-8">{t('blackoutsTitle')}</h3>

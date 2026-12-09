@@ -1723,6 +1723,7 @@
     "errNoOpenDay": "Marca al menos un día abierto.",
     "errHours": "La hora de cierre debe ser después de la de apertura.",
     "errBlackoutRange": "Revisa la fecha y que la hora final sea después de la inicial.",
-    "errSave": "No pudimos guardar. Intenta de nuevo."
+    "errSave": "No pudimos guardar. Intenta de nuevo.",
+    "nonUniformWarning": "Hoy tus canchas tienen horarios distintos entre sí o un día con dos tramos. Al guardar, todas quedarán con este único horario."
   }
 }
