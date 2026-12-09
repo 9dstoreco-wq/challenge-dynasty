@@ -1497,7 +1497,7 @@
   "ClubIncome": {
     "tag": "INCOME",
     "title": "Club income",
-    "subtitle": "Payments for your court bookings. Only you can see this.",
+    "subtitle": "Payments for your courts and classes. Only you can see this.",
     "collected": "COLLECTED",
     "thisMonth": "THIS MONTH",
     "pending": "OUTSTANDING",
@@ -1511,7 +1511,10 @@
       "paid": "Paid",
       "refunded": "Refunded",
       "waived": "Waived"
-    }
+    },
+    "viaCash": "Cash at the club",
+    "viaOnline": "Online payment (Wompi)",
+    "loadError": "Could not load income. Reload the page."
   },
   "ForgotPassword": {
     "title": "Reset password",

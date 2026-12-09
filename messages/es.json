@@ -1497,7 +1497,7 @@
   "ClubIncome": {
     "tag": "INGRESOS",
     "title": "Ingresos del club",
-    "subtitle": "Pagos de reservas de tus canchas. Solo tú ves esta información.",
+    "subtitle": "Pagos de reservas de tus canchas y clases. Solo tú ves esta información.",
     "collected": "COBRADO",
     "thisMonth": "ESTE MES",
     "pending": "POR COBRAR",
@@ -1511,7 +1511,10 @@
       "paid": "Pagada",
       "refunded": "Reembolsada",
       "waived": "Exenta"
-    }
+    },
+    "viaCash": "Efectivo en el club",
+    "viaOnline": "Pago en línea (Wompi)",
+    "loadError": "No se pudieron cargar los ingresos. Recarga la página."
   },
   "ForgotPassword": {
     "title": "Recuperar contraseña",
