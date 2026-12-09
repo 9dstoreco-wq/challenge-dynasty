@@ -54,3 +54,12 @@ export function summarizeClubIncome(rows: ClubBookingRow[], now: Date = new Date
 
   return { collected, thisMonth, pending, paidBookings, currency: rows[0]?.currency_code ?? 'COP', recent }
 }
+
+// Agenda del club: reservas vigentes (pendientes o confirmadas) que aun no terminaron hace mas de
+// 2 horas, de la mas proxima a la mas lejana. Pura para poder probarla (tests/club-income.test.mjs).
+export function upcomingClubBookings(rows: ClubBookingRow[], now: Date = new Date()): ClubBookingRow[] {
+  const cutoff = now.getTime() - 2 * 60 * 60 * 1000
+  return rows
+    .filter((r) => (r.status === 'pending' || r.status === 'confirmed') && new Date(r.ends_at ?? r.starts_at).getTime() >= cutoff)
+    .sort((a, b) => new Date(a.starts_at).getTime() - new Date(b.starts_at).getTime())
+}

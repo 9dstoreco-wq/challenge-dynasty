@@ -1667,5 +1667,20 @@
   "ClubTrialBanner": {
     "title": "Prueba gratis activa hasta el {date}",
     "body": "Usa todo sin pagar: canchas, reservas, academia y finanzas. Cuando termine, podrás seguir con la Membresía de Club."
+  },
+  "ClubAgenda": {
+    "tag": "AGENDA",
+    "title": "Reservas de tu club",
+    "subtitle": "Próximas reservas de tus canchas y clases. Marca los pagos en efectivo o cancela si hace falta.",
+    "empty": "Aún no tienes reservas próximas.",
+    "paid": "Pagada",
+    "unpaid": "Sin pagar",
+    "markCash": "Cobrado en efectivo",
+    "cancel": "Cancelar",
+    "confirmCancel": "Sí, cancelar",
+    "confirmCancelPaid": "Cancelar (devuelve el dinero por fuera)",
+    "keep": "No",
+    "errCash": "No pudimos registrar el pago. Intenta de nuevo.",
+    "errCancel": "No pudimos cancelar la reserva. Intenta de nuevo."
   }
 }

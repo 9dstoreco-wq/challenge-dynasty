@@ -95,6 +95,11 @@ const KNOWN_RPC_MESSAGES: Record<string, string> = {
   BOOKING_IN_PAST: 'Esa hora ya pasó. Elige una fecha y hora futuras.',
   INVALID_BOOKING_DURATION: 'La duración debe coincidir con los turnos de la cancha.',
   BOOKING_TOO_LONG: 'Puedes reservar como máximo 6 turnos seguidos.',
+  // Acciones del club sobre sus reservas (migracion 20261209150000).
+  ALREADY_PAID: 'Esta reserva ya está pagada.',
+  BOOKING_NOT_PAYABLE: 'Esta reserva ya no admite pagos (cancelada o vencida).',
+  PAYMENT_NOT_REQUIRED: 'Esta reserva no requiere pago.',
+  FORBIDDEN: 'No tienes permiso para hacer esto.',
   // Triggers de horario/bloqueos (migracion 20261128043500) y de cupo (enforce_booking_capacity).
   OUTSIDE_AVAILABILITY_HOURS: 'Ese horario está fuera del horario de atención del club. Elige otra hora.',
   BOOKABLE_BLACKED_OUT: 'El club bloqueó ese horario (mantenimiento o evento). Elige otra fecha u hora.',

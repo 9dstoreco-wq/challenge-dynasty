@@ -1667,5 +1667,20 @@
   "ClubTrialBanner": {
     "title": "Free trial active until {date}",
     "body": "Use everything at no cost: courts, bookings, academy and finances. When it ends you can continue with the Club Membership."
+  },
+  "ClubAgenda": {
+    "tag": "SCHEDULE",
+    "title": "Your club bookings",
+    "subtitle": "Upcoming bookings for your courts and classes. Record cash payments or cancel when needed.",
+    "empty": "No upcoming bookings yet.",
+    "paid": "Paid",
+    "unpaid": "Unpaid",
+    "markCash": "Paid in cash",
+    "cancel": "Cancel",
+    "confirmCancel": "Yes, cancel",
+    "confirmCancelPaid": "Cancel (refund outside the app)",
+    "keep": "No",
+    "errCash": "We could not record the payment. Try again.",
+    "errCancel": "We could not cancel the booking. Try again."
   }
 }

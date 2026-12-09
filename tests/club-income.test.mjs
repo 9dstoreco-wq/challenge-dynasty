@@ -3,7 +3,7 @@
 // Se corren con: npm test
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { summarizeClubIncome } from '../lib/dynasty/club-income.ts'
+import { summarizeClubIncome, upcomingClubBookings } from '../lib/dynasty/club-income.ts'
 
 const now = new Date('2027-01-20T15:00:00Z')
 const row = (over) => ({
@@ -39,4 +39,15 @@ test('pagos recientes: solo filas con dinero cobrado, de la mas nueva a la mas v
 test('sin filas no rompe y usa COP', () => {
   const s = summarizeClubIncome([], now)
   assert.deepEqual([s.collected, s.thisMonth, s.pending, s.paidBookings, s.currency, s.recent.length], [0, 0, 0, 0, 'COP', 0])
+})
+
+test('agenda: solo reservas vigentes y proximas, ordenadas por hora', () => {
+  const rows = [
+    row({ booking_id: 'tarde', starts_at: '2027-01-22T23:00:00Z', ends_at: '2027-01-23T00:30:00Z' }),
+    row({ booking_id: 'pronto', starts_at: '2027-01-20T16:00:00Z', ends_at: '2027-01-20T17:30:00Z', status: 'pending' }),
+    row({ booking_id: 'ayer', starts_at: '2027-01-19T16:00:00Z', ends_at: '2027-01-19T17:30:00Z' }),
+    row({ booking_id: 'cancelada', starts_at: '2027-01-21T16:00:00Z', ends_at: '2027-01-21T17:30:00Z', status: 'cancelled' }),
+    row({ booking_id: 'vencida', starts_at: '2027-01-21T18:00:00Z', ends_at: '2027-01-21T19:30:00Z', status: 'expired' }),
+  ]
+  assert.deepEqual(upcomingClubBookings(rows, now).map((r) => r.booking_id), ['pronto', 'tarde'])
 })

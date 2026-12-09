@@ -4,6 +4,8 @@ import BusinessShell from '@/components/business/BusinessShell'
 import BusinessHeader from '@/components/business/BusinessHeader'
 import ClubDashboard from '@/components/ClubDashboard'
 import ClubIncomePanel from '@/components/ClubIncomePanel'
+import ClubBookingsAgenda from '@/components/ClubBookingsAgenda'
+import { upcomingClubBookings, type ClubBookingRow } from '@/lib/dynasty/club-income'
 import ClubAcademyPanel, { type CoachRow, type ClassRow } from '@/components/ClubAcademyPanel'
 import MembershipPaywall, { type PaywallPlanOption } from '@/components/MembershipPaywall'
 import { createClient } from '@/lib/supabase/server'
@@ -175,6 +177,10 @@ export default async function ClubManagePage({ params }: { params: Promise<{ id:
     }
   })
 
+  // Agenda: reservas recibidas por las canchas/clases del club (solo dueno o permiso manage_bookings).
+  const { data: agendaData } = await supabase.rpc('get_club_bookings', { p_organization_id: organization.id })
+  const agendaRows = upcomingClubBookings((agendaData ?? []) as ClubBookingRow[])
+
   return (
     <BusinessShell>
       <BusinessHeader
@@ -189,6 +195,7 @@ export default async function ClubManagePage({ params }: { params: Promise<{ id:
             <p className="text-sm text-white/60 mt-1">{tTrial('body')}</p>
           </div>
         )}
+        <ClubBookingsAgenda rows={agendaRows} />
         <ClubIncomePanel organizationId={organization.id} />
         <ClubDashboard organizationId={organization.id} sports={sports ?? []} resources={resourceRows} />
         <ClubAcademyPanel organizationId={organization.id} coaches={coaches} classes={classes} />
