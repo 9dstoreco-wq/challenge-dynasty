@@ -298,9 +298,9 @@
     "paymentLabel": "Pago",
     "cancel": "Cancelar",
     "loginRequired": "Debes iniciar sesión para reservar.",
-    "bookingCreated": "Reserva creada: {id}…",
+    "bookingCreated": "Reserva creada. Págala abajo en \"Mis reservas\" para confirmarla.",
     "bookingFailed": "No se pudo crear la reserva.",
-    "bookingCancelled": "Reserva cancelada. Recarga para actualizar el calendario.",
+    "bookingCancelled": "Reserva cancelada.",
     "cancelFailed": "No se pudo cancelar.",
     "status": {
       "pending": "Pendiente",
@@ -318,7 +318,11 @@
       "refunded": "Reembolsado",
       "partially_refunded": "Reembolso parcial",
       "failed": "Fallido"
-    }
+    },
+    "paymentReturnPaid": "¡Pago recibido! Tu reserva está confirmada.",
+    "paymentReturnPending": "Estamos confirmando tu pago con Wompi. Puede tardar unos segundos: recarga la página si no ves el cambio.",
+    "cancelYes": "Sí, cancelar",
+    "cancelNo": "No"
   },
   "History": {
     "title": "Historial competitivo",
@@ -1343,7 +1347,7 @@
     "sportLabel": "DEPORTE",
     "selectSport": "Selecciona un deporte",
     "capacityLabel": "CAPACIDAD",
-    "priceLabel": "PRECIO POR RESERVA",
+    "priceLabel": "PRECIO POR TURNO",
     "currencyLabel": "MONEDA",
     "modeLabel": "MODO DE RESERVA",
     "modeInstant": "Instantanea",
@@ -1359,7 +1363,10 @@
     "errPriceInvalid": "El precio debe ser mayor o igual a 0.",
     "notOwnerTitle": "No tienes acceso a este club",
     "notOwnerBody": "Solo el dueno de la organizacion puede administrar este panel.",
-    "backToClubs": "← Volver a clubes"
+    "backToClubs": "← Volver a clubes",
+    "durationLabel": "DURACIÓN DEL TURNO",
+    "durationMinutes": "{minutes} min",
+    "durationHint": "Cada reserva ocupa la cancha completa durante este tiempo."
   },
   "TournamentOrganizer": {
     "tcTitle": "Motor de programacion",
@@ -1494,7 +1501,7 @@
   "ClubIncome": {
     "tag": "INGRESOS",
     "title": "Ingresos del club",
-    "subtitle": "Pagos de reservas de tus canchas. Solo tú ves esta información.",
+    "subtitle": "Pagos de reservas de tus canchas y clases. Solo tú ves esta información.",
     "collected": "COBRADO",
     "thisMonth": "ESTE MES",
     "pending": "POR COBRAR",
@@ -1508,7 +1515,10 @@
       "paid": "Pagada",
       "refunded": "Reembolsada",
       "waived": "Exenta"
-    }
+    },
+    "viaCash": "Efectivo en el club",
+    "viaOnline": "Pago en línea (Wompi)",
+    "loadError": "No se pudieron cargar los ingresos. Recarga la página."
   },
   "ForgotPassword": {
     "title": "Recuperar contraseña",
@@ -1655,5 +1665,65 @@
     "errAddCoachFailed": "No se pudo agregar al profesor. Intenta de nuevo.",
     "errCreateClassFailed": "No se pudo crear la clase. Intenta de nuevo.",
     "errToggleFailed": "No se pudo actualizar la clase. Intenta de nuevo."
+  },
+  "ClubTrialBanner": {
+    "title": "Prueba gratis activa hasta el {date}",
+    "body": "Usa todo sin pagar: canchas, reservas, academia y finanzas. Cuando termine, podrás seguir con la Membresía de Club."
+  },
+  "ClubAgenda": {
+    "tag": "AGENDA",
+    "title": "Reservas de tu club",
+    "subtitle": "Próximas reservas de tus canchas y clases. Marca los pagos en efectivo o cancela si hace falta.",
+    "empty": "Aún no tienes reservas próximas.",
+    "paid": "Pagada",
+    "unpaid": "Sin pagar",
+    "markCash": "Cobrado en efectivo",
+    "cancel": "Cancelar",
+    "confirmCancel": "Sí, cancelar",
+    "confirmCancelPaid": "Cancelar (devuelve el dinero por fuera)",
+    "keep": "No",
+    "errCash": "No pudimos registrar el pago. Intenta de nuevo.",
+    "errCancel": "No pudimos cancelar la reserva. Intenta de nuevo.",
+    "refundsTitle": "Dinero por devolver",
+    "refundsHint": "Reservas canceladas que ya estaban pagadas, o cobradas dos veces. Devuelve el dinero al jugador (desde Wompi o en efectivo).",
+    "refundCancelled": "cancelada con pago",
+    "refundOverpaid": "cobrada de más"
+  },
+  "ClubSchedule": {
+    "tag": "HORARIOS",
+    "title": "Horario de atención y bloqueos",
+    "subtitle": "Los jugadores solo podrán reservar dentro de este horario. Si no guardas nada, las canchas se pueden reservar a cualquier hora.",
+    "noCourts": "Publica tu primera cancha para configurar el horario.",
+    "hoursTitle": "Horario semanal (todas las canchas)",
+    "day0": "Domingo",
+    "day1": "Lunes",
+    "day2": "Martes",
+    "day3": "Miércoles",
+    "day4": "Jueves",
+    "day5": "Viernes",
+    "day6": "Sábado",
+    "opensAt": "{day}: abre",
+    "closesAt": "{day}: cierra",
+    "closed": "Cerrado",
+    "hoursHint": "La hora de cierre es la última hora a la que puede terminar un turno. Hora de Colombia.",
+    "saveHours": "Guardar horario",
+    "blackoutsTitle": "Bloquear un horario (mantenimiento, torneo, evento)",
+    "court": "Cancha",
+    "allCourts": "Todas las canchas",
+    "date": "Fecha",
+    "from": "Desde",
+    "to": "Hasta",
+    "reason": "Motivo",
+    "reasonPlaceholder": "Motivo (opcional)",
+    "addBlackout": "Bloquear",
+    "noBlackouts": "No tienes bloqueos próximos.",
+    "remove": "Quitar",
+    "savedHours": "Horario guardado.",
+    "savedBlackout": "Horario bloqueado.",
+    "errNoOpenDay": "Marca al menos un día abierto.",
+    "errHours": "La hora de cierre debe ser después de la de apertura.",
+    "errBlackoutRange": "Revisa la fecha y que la hora final sea después de la inicial.",
+    "errSave": "No pudimos guardar. Intenta de nuevo.",
+    "nonUniformWarning": "Hoy tus canchas tienen horarios distintos entre sí o un día con dos tramos. Al guardar, todas quedarán con este único horario."
   }
 }

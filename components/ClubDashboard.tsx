@@ -34,7 +34,10 @@ export default function ClubDashboard({
   const [name, setName] = useState('')
   const [resourceType, setResourceType] = useState('cancha')
   const [sportId, setSportId] = useState(sports[0]?.id ?? '')
-  const [capacity, setCapacity] = useState('4')
+  // "Capacidad" antes se mandaba al bookable como reservas simultaneas (4 por defecto): cuatro
+  // personas podian reservar la misma cancha a la misma hora. Una cancha es un turno a la vez;
+  // lo que el club si debe decidir es cuanto dura cada turno (sin duracion no se podia reservar).
+  const [durationMinutes, setDurationMinutes] = useState('90')
   const [price, setPrice] = useState('0')
   const [currency, setCurrency] = useState('COP')
   // BUG ENCONTRADO EN AUDITORIA FUNCIONAL (2026-11-25): esta pantalla dejaba elegir
@@ -63,7 +66,7 @@ export default function ClubDashboard({
       p_sport_id: sportId || null,
       p_name: name.trim(),
       p_resource_type: resourceType.trim() || 'cancha',
-      p_capacity: Number(capacity) || 1,
+      p_capacity: 4, // jugadores en cancha (informativo); las reservas simultaneas van en el bookable
       p_metadata: {},
     })
 
@@ -80,7 +83,9 @@ export default function ClubDashboard({
       organization_resource_id: resource.id,
       title: name.trim(),
       sport_id: sportId || null,
-      capacity: Number(capacity) || 1,
+      activity_name: sports.find((s) => s.id === sportId)?.name ?? null,
+      capacity: 1,
+      duration_minutes: Number(durationMinutes) || 90,
       price: priceNum,
       currency_code: currency,
       booking_mode: bookingMode,
@@ -92,7 +97,7 @@ export default function ClubDashboard({
       setError(t('errCreateFailed'))
       return
     }
-    setName(''); setCapacity('4'); setPrice('0')
+    setName(''); setDurationMinutes('90'); setPrice('0')
     router.refresh()
   }
 
@@ -161,8 +166,11 @@ export default function ClubDashboard({
             </select>
           </div>
           <div>
-            <label htmlFor="resource-capacity" className="text-xs font-bold text-white/40">{t('capacityLabel')}</label>
-            <input id="resource-capacity" type="number" min={1} value={capacity} onChange={(e) => setCapacity(e.target.value)} className="w-full mt-1 rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 text-white outline-none focus:border-[#6FA3D8]/50" />
+            <label htmlFor="resource-duration" className="text-xs font-bold text-white/40">{t('durationLabel')}</label>
+            <select id="resource-duration" value={durationMinutes} onChange={(e) => setDurationMinutes(e.target.value)} className="w-full mt-1 rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 text-white outline-none focus:border-[#6FA3D8]/50">
+              {[60, 90, 120].map((m) => <option key={m} value={m}>{t('durationMinutes', { minutes: m })}</option>)}
+            </select>
+            <p className="text-[11px] text-white/35 mt-1">{t('durationHint')}</p>
           </div>
           <div>
             <label htmlFor="resource-price" className="text-xs font-bold text-white/40">{t('priceLabel')}</label>

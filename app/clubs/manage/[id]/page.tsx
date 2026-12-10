@@ -4,6 +4,9 @@ import BusinessShell from '@/components/business/BusinessShell'
 import BusinessHeader from '@/components/business/BusinessHeader'
 import ClubDashboard from '@/components/ClubDashboard'
 import ClubIncomePanel from '@/components/ClubIncomePanel'
+import ClubBookingsAgenda from '@/components/ClubBookingsAgenda'
+import ClubScheduleEditor, { type ScheduleBlackout, type ScheduleCourt, type ScheduleRule } from '@/components/ClubScheduleEditor'
+import { pendingRefunds, upcomingClubBookings, type ClubBookingRow } from '@/lib/dynasty/club-income'
 import ClubAcademyPanel, { type CoachRow, type ClassRow } from '@/components/ClubAcademyPanel'
 import MembershipPaywall, { type PaywallPlanOption } from '@/components/MembershipPaywall'
 import { createClient } from '@/lib/supabase/server'
@@ -73,6 +76,22 @@ export default async function ClubManagePage({ params }: { params: Promise<{ id:
       </BusinessShell>
     )
   }
+
+  // Prueba gratis de lanzamiento (migracion 20261128070000): si la membresia vigente es la
+  // prueba ('trialing'), se le muestra al club hasta cuando va y que pasa despues.
+  const { data: trialRow } = await supabase
+    .from('billing_subscriptions')
+    .select('status,current_period_end')
+    .eq('organization_id', organization.id)
+    .eq('status', 'trialing')
+    .gte('current_period_end', new Date().toISOString())
+    .order('current_period_end', { ascending: false })
+    .limit(1)
+    .maybeSingle()
+  const trialEndLabel = trialRow
+    ? new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Bogota' }).format(new Date(trialRow.current_period_end))
+    : null
+  const tTrial = await getTranslations('ClubTrialBanner')
 
   const { data: sports } = await supabase.from('sports').select('id,name').eq('is_active', true).order('name')
 
@@ -159,6 +178,22 @@ export default async function ClubManagePage({ params }: { params: Promise<{ id:
     }
   })
 
+  // Agenda: reservas recibidas por las canchas/clases del club (solo dueno o permiso manage_bookings).
+  const { data: agendaData } = await supabase.rpc('get_club_bookings', { p_organization_id: organization.id })
+  const allClubBookings = (agendaData ?? []) as ClubBookingRow[]
+  const agendaRows = upcomingClubBookings(allClubBookings)
+  const refundRows = pendingRefunds(allClubBookings)
+
+  // Horario de atencion y bloqueos (booking_availability_rules / booking_blackouts, RLS de dueno).
+  const scheduleCourts: ScheduleCourt[] = resourceRows.filter((r) => r.bookable_id).map((r) => ({ bookableId: r.bookable_id as string, name: r.name }))
+  const scheduleIds = scheduleCourts.map((c) => c.bookableId)
+  const [{ data: ruleRows }, { data: blackoutRows }] = scheduleIds.length
+    ? await Promise.all([
+        supabase.from('booking_availability_rules').select('id,bookable_id,day_of_week,start_time,end_time,is_available').in('bookable_id', scheduleIds),
+        supabase.from('booking_blackouts').select('id,bookable_id,starts_at,ends_at,reason').in('bookable_id', scheduleIds).gte('ends_at', new Date().toISOString()).order('starts_at').limit(50),
+      ])
+    : [{ data: [] }, { data: [] }]
+
   return (
     <BusinessShell>
       <BusinessHeader
@@ -167,7 +202,15 @@ export default async function ClubManagePage({ params }: { params: Promise<{ id:
         subtitle={[organization.city, organization.country_code].filter(Boolean).join(' · ') || undefined}
       />
       <div className="space-y-7">
+        {trialEndLabel && (
+          <div role="status" className="rounded-2xl border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-5 py-4">
+            <p className="text-sm font-semibold text-[#D4AF37]">{tTrial('title', { date: trialEndLabel })}</p>
+            <p className="text-sm text-white/60 mt-1">{tTrial('body')}</p>
+          </div>
+        )}
+        <ClubBookingsAgenda rows={agendaRows} refunds={refundRows} />
         <ClubIncomePanel organizationId={organization.id} />
+        <ClubScheduleEditor courts={scheduleCourts} rules={(ruleRows ?? []) as ScheduleRule[]} blackouts={(blackoutRows ?? []) as ScheduleBlackout[]} />
         <ClubDashboard organizationId={organization.id} sports={sports ?? []} resources={resourceRows} />
         <ClubAcademyPanel organizationId={organization.id} coaches={coaches} classes={classes} />
       </div>

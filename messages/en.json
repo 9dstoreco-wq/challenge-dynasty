@@ -298,9 +298,9 @@
     "paymentLabel": "Payment",
     "cancel": "Cancel",
     "loginRequired": "You must sign in to book.",
-    "bookingCreated": "Booking created: {id}…",
+    "bookingCreated": "Booking created. Pay it below in \"My bookings\" to confirm it.",
     "bookingFailed": "Could not create the booking.",
-    "bookingCancelled": "Booking cancelled. Reload to refresh the calendar.",
+    "bookingCancelled": "Booking cancelled.",
     "cancelFailed": "Could not cancel.",
     "status": {
       "pending": "Pending",
@@ -318,7 +318,11 @@
       "refunded": "Refunded",
       "partially_refunded": "Partially refunded",
       "failed": "Failed"
-    }
+    },
+    "paymentReturnPaid": "Payment received! Your booking is confirmed.",
+    "paymentReturnPending": "We are confirming your payment with Wompi. It can take a few seconds: reload if you do not see the change.",
+    "cancelYes": "Yes, cancel",
+    "cancelNo": "No"
   },
   "History": {
     "title": "Competitive history",
@@ -1343,7 +1347,7 @@
     "sportLabel": "SPORT",
     "selectSport": "Select a sport",
     "capacityLabel": "CAPACITY",
-    "priceLabel": "PRICE PER BOOKING",
+    "priceLabel": "PRICE PER SLOT",
     "currencyLabel": "CURRENCY",
     "modeLabel": "BOOKING MODE",
     "modeInstant": "Instant",
@@ -1359,7 +1363,10 @@
     "errPriceInvalid": "Price must be 0 or greater.",
     "notOwnerTitle": "You don't have access to this club",
     "notOwnerBody": "Only the organization owner can manage this panel.",
-    "backToClubs": "← Back to clubs"
+    "backToClubs": "← Back to clubs",
+    "durationLabel": "SLOT LENGTH",
+    "durationMinutes": "{minutes} min",
+    "durationHint": "Each booking takes the whole court for this long."
   },
   "TournamentOrganizer": {
     "tcTitle": "Scheduling engine",
@@ -1494,7 +1501,7 @@
   "ClubIncome": {
     "tag": "INCOME",
     "title": "Club income",
-    "subtitle": "Payments for your court bookings. Only you can see this.",
+    "subtitle": "Payments for your courts and classes. Only you can see this.",
     "collected": "COLLECTED",
     "thisMonth": "THIS MONTH",
     "pending": "OUTSTANDING",
@@ -1508,7 +1515,10 @@
       "paid": "Paid",
       "refunded": "Refunded",
       "waived": "Waived"
-    }
+    },
+    "viaCash": "Cash at the club",
+    "viaOnline": "Online payment (Wompi)",
+    "loadError": "Could not load income. Reload the page."
   },
   "ForgotPassword": {
     "title": "Reset password",
@@ -1655,5 +1665,65 @@
     "errAddCoachFailed": "Couldn't add the coach. Try again.",
     "errCreateClassFailed": "Couldn't create the class. Try again.",
     "errToggleFailed": "Couldn't update the class. Try again."
+  },
+  "ClubTrialBanner": {
+    "title": "Free trial active until {date}",
+    "body": "Use everything at no cost: courts, bookings, academy and finances. When it ends you can continue with the Club Membership."
+  },
+  "ClubAgenda": {
+    "tag": "SCHEDULE",
+    "title": "Your club bookings",
+    "subtitle": "Upcoming bookings for your courts and classes. Record cash payments or cancel when needed.",
+    "empty": "No upcoming bookings yet.",
+    "paid": "Paid",
+    "unpaid": "Unpaid",
+    "markCash": "Paid in cash",
+    "cancel": "Cancel",
+    "confirmCancel": "Yes, cancel",
+    "confirmCancelPaid": "Cancel (refund outside the app)",
+    "keep": "No",
+    "errCash": "We could not record the payment. Try again.",
+    "errCancel": "We could not cancel the booking. Try again.",
+    "refundsTitle": "Money to refund",
+    "refundsHint": "Cancelled bookings that were already paid, or charged twice. Refund the player (via Wompi or cash).",
+    "refundCancelled": "cancelled after payment",
+    "refundOverpaid": "overcharged"
+  },
+  "ClubSchedule": {
+    "tag": "HOURS",
+    "title": "Opening hours and blocked times",
+    "subtitle": "Players can only book within these hours. If you save nothing, courts can be booked at any time.",
+    "noCourts": "Publish your first court to set opening hours.",
+    "hoursTitle": "Weekly hours (all courts)",
+    "day0": "Sunday",
+    "day1": "Monday",
+    "day2": "Tuesday",
+    "day3": "Wednesday",
+    "day4": "Thursday",
+    "day5": "Friday",
+    "day6": "Saturday",
+    "opensAt": "{day}: opens",
+    "closesAt": "{day}: closes",
+    "closed": "Closed",
+    "hoursHint": "Closing time is the latest a slot can end. Colombia time.",
+    "saveHours": "Save hours",
+    "blackoutsTitle": "Block a time (maintenance, tournament, event)",
+    "court": "Court",
+    "allCourts": "All courts",
+    "date": "Date",
+    "from": "From",
+    "to": "To",
+    "reason": "Reason",
+    "reasonPlaceholder": "Reason (optional)",
+    "addBlackout": "Block",
+    "noBlackouts": "No upcoming blocked times.",
+    "remove": "Remove",
+    "savedHours": "Hours saved.",
+    "savedBlackout": "Time blocked.",
+    "errNoOpenDay": "Mark at least one open day.",
+    "errHours": "Closing time must be after opening time.",
+    "errBlackoutRange": "Check the date and that the end time is after the start time.",
+    "errSave": "We could not save. Try again.",
+    "nonUniformWarning": "Your courts currently have different hours or a day with two time ranges. Saving will apply this single schedule to all of them."
   }
 }

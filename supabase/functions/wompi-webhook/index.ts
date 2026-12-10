@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { permanentRejectionNeedsAlert } from "./alerts.ts";
 
 // CHALLENGE DYNASTY -- Wompi payment webhook (platform-wide).
 //
@@ -382,6 +383,9 @@ Deno.serve(async (req) => {
     const message = err instanceof Error ? err.message : String(err);
     if (PERMANENT_RPC_ERRORS.some((code) => message.includes(code))) {
       console.error("wompi-webhook: permanent RPC rejection", domain, rowId, message);
+      if (permanentRejectionNeedsAlert(message)) {
+        await alertTelegram(`Pago verificado por Wompi RECHAZADO al aplicarlo (dominio: ${domain}, fila: ${rowId}, monto: ${amount} ${currencyCode}): ${message}. Revisar y conciliar a mano.`);
+      }
       return json({ ok: true, ignored: message });
     }
     console.error("wompi-webhook: RPC/DB update failed", domain, rowId, message);

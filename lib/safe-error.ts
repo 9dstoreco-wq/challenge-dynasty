@@ -91,6 +91,15 @@ const KNOWN_RPC_MESSAGES: Record<string, string> = {
   INVALID_BOOKABLE_PRICE: 'El precio de eso no está configurado correctamente.',
   BOOKABLE_CURRENCY_REQUIRED: 'Falta configurar la moneda de eso.',
   MIXED_CURRENCY_BOOKING_NOT_ALLOWED: 'No puedes reservar varias cosas con monedas distintas en la misma reserva.',
+  // Reglas de create_atomic_booking (migracion 20261209130000).
+  BOOKING_IN_PAST: 'Esa hora ya pasó. Elige una fecha y hora futuras.',
+  INVALID_BOOKING_DURATION: 'La duración debe coincidir con los turnos de la cancha.',
+  BOOKING_TOO_LONG: 'Puedes reservar como máximo 6 turnos seguidos.',
+  // Acciones del club sobre sus reservas (migracion 20261209150000).
+  ALREADY_PAID: 'Esta reserva ya está pagada.',
+  BOOKING_NOT_PAYABLE: 'Esta reserva ya no admite pagos (cancelada o vencida).',
+  PAYMENT_NOT_REQUIRED: 'Esta reserva no requiere pago.',
+  FORBIDDEN: 'No tienes permiso para hacer esto.',
   // Triggers de horario/bloqueos (migracion 20261128043500) y de cupo (enforce_booking_capacity).
   OUTSIDE_AVAILABILITY_HOURS: 'Ese horario está fuera del horario de atención del club. Elige otra hora.',
   BOOKABLE_BLACKED_OUT: 'El club bloqueó ese horario (mantenimiento o evento). Elige otra fecha u hora.',
