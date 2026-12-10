@@ -1,3 +1,6 @@
+-- Nota (2026-12-09): en produccion se aplico con un LEFT JOIN extra a provider_services por
+-- entity_type = 'provider_service', valor que bookable_entities no admite (union siempre vacia,
+-- sin efecto). Se quito del repo para pasar check-rpc-status-literals; comportamiento identico.
 -- Agenda y contabilidad del club desde los pagos reales.
 --
 -- BUG ENCONTRADO EN AUDITORIA FUNCIONAL (2026-12-09, prueba real): el panel "Ingresos del
@@ -68,7 +71,6 @@ begin
   from public.bookings b
   join public.bookable_entities be on be.id = b.bookable_id
   left join public.organization_resources r on r.id = be.organization_resource_id
-  left join public.provider_services ps on ps.id = be.entity_id and be.entity_type = 'provider_service'
   left join public.profiles p on p.id = b.booked_by
   left join lateral (
     select
@@ -78,7 +80,7 @@ begin
     from public.payment_records pr
     where pr.booking_id = b.id
   ) pay on true
-  where (r.organization_id = p_organization_id or ps.organization_id = p_organization_id)
+  where r.organization_id = p_organization_id
     and b.starts_at >= p_from
     and b.starts_at < p_to
   order by b.starts_at desc

@@ -1,3 +1,6 @@
+-- Nota (2026-12-09): en produccion se aplico con un LEFT JOIN extra a provider_services por
+-- entity_type = 'provider_service', valor que bookable_entities no admite (union siempre vacia,
+-- sin efecto). Se quito del repo para pasar check-rpc-status-literals; comportamiento identico.
 -- Nombre del club de cada cancha/clase reservable, para el selector de /bookings.
 --
 -- FALTANTE ENCONTRADO EN AUDITORIA (2026-12-09): el selector mezclaba canchas de clubes distintos
@@ -15,9 +18,8 @@ set search_path to 'public', 'pg_temp'
 as $function$
   select be.id, o.name
   from public.bookable_entities be
-  left join public.organization_resources r on r.id = be.organization_resource_id
-  left join public.provider_services ps on ps.id = be.entity_id and be.entity_type = 'provider_service'
-  join public.organizations o on o.id = coalesce(r.organization_id, ps.organization_id)
+  join public.organization_resources r on r.id = be.organization_resource_id
+  join public.organizations o on o.id = r.organization_id
   where be.id = any(p_bookable_ids[1:200])
     and be.status = 'active'
     and o.status = 'active';

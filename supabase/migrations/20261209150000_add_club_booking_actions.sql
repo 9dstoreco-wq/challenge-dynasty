@@ -1,3 +1,6 @@
+-- Nota (2026-12-09): en produccion se aplico con un LEFT JOIN extra a provider_services por
+-- entity_type = 'provider_service', valor que bookable_entities no admite (union siempre vacia,
+-- sin efecto). Se quito del repo para pasar check-rpc-status-literals; comportamiento identico.
 -- Acciones del club sobre las reservas de SUS canchas/clases: cobrar en efectivo y cancelar.
 --
 -- FALTANTE ENCONTRADO EN AUDITORIA FUNCIONAL (2026-12-09): el club no podia hacer nada con las
@@ -17,11 +20,10 @@ stable
 security definer
 set search_path to 'public', 'pg_temp'
 as $function$
-  select coalesce(r.organization_id, ps.organization_id)
+  select r.organization_id
   from public.bookings b
   join public.bookable_entities be on be.id = b.bookable_id
   left join public.organization_resources r on r.id = be.organization_resource_id
-  left join public.provider_services ps on ps.id = be.entity_id and be.entity_type = 'provider_service'
   where b.id = p_booking_id;
 $function$;
 
